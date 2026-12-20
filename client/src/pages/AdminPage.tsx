@@ -1,4 +1,5 @@
 import { useEffect, useState, type FormEvent } from 'react';
+import { Link } from 'react-router-dom';
 import {
   BookOpen,
   Download,
@@ -350,17 +351,18 @@ export function AdminPage() {
 
           <form onSubmit={handleLogin} className="space-y-4">
             <div>
-              <label className="mb-1.5 block text-xs font-semibold text-slate-700 dark:text-slate-300">
-                รหัสผ่าน Admin (ค่าเริ่มต้น: admin1234)
+              <label className="mb-1.5 block text-xs font-semibold text-[#3A3541]/80 dark:text-[#E7E3FC]/80">
+                รหัสผ่านผู้ดูแลระบบ
               </label>
               <div className="relative">
                 <KeyRound className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
                 <input
                   type="password"
                   required
+                  placeholder="กรอกรหัสผ่าน..."
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  className="w-full rounded-xl border border-slate-300 bg-white py-2.5 pl-9 pr-3 text-sm text-slate-900 outline-none focus:border-indigo-500 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                  className="w-full rounded-xl border border-slate-300 bg-white py-2.5 pl-9 pr-3 text-sm text-slate-900 outline-none focus:border-[#2457F5] dark:border-[#E7E3FC]/20 dark:bg-[#28243D] dark:text-[#E7E3FC] dark:focus:border-[#4E8BFF]"
                 />
               </div>
             </div>
@@ -379,6 +381,15 @@ export function AdminPage() {
               {loggingIn ? 'กำลังตรวจสอบ...' : 'เข้าสู่ระบบ Admin'}
             </button>
           </form>
+
+          <div className="mt-4 text-center">
+            <Link
+              to="/"
+              className="text-xs font-medium text-[#3A3541]/60 hover:text-[#2457F5] dark:text-[#E7E3FC]/60 dark:hover:text-[#4E8BFF]"
+            >
+              ← กลับหน้าเข้าสู่ระบบผู้เรียน
+            </Link>
+          </div>
         </div>
       </div>
     );
@@ -419,7 +430,7 @@ export function AdminPage() {
                 className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-semibold transition-colors ${
                   tab === t.id
                     ? 'neat-gradient text-white'
-                    : 'bg-[#F4F5FA] text-[#3A3541]/75 hover:bg-[#3A3541]/8 dark:bg-[#28243D] dark:text-[#E7E3FC]/75'
+                    : 'bg-[#F4F5FA] text-[#3A3541]/75 hover:bg-[#3A3541]/8 dark:bg-[#28243D] dark:text-[#E7E3FC]/75 dark:hover:bg-[#3A3558]'
                 }`}
               >
                 <Icon className="h-3.5 w-3.5" />

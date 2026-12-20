@@ -117,15 +117,32 @@ authRouter.post('/join', async (req, res) => {
   });
 });
 
+const adminLoginAttempts = new Map<string, { count: number; resetAt: number }>();
+const ADMIN_MAX_ATTEMPTS = 5;
+const ADMIN_LOCK_WINDOW_MS = 15 * 60 * 1000;
+
 authRouter.post('/admin-login', async (req, res) => {
+  const clientIp = String(req.headers['x-forwarded-for'] || req.ip || 'unknown')
+    .split(',')[0]
+    .trim();
+  const now = Date.now();
+  const record = adminLoginAttempts.get(clientIp);
+  if (record && record.resetAt > now && record.count >= ADMIN_MAX_ATTEMPTS) {
+    res.status(429).json({ error: 'ลองกรอกรหัสผ่านผิดหลายครั้งเกินไป กรุณารอ 15 นาทีแล้วลองใหม่' });
+    return;
+  }
+
   const password = String(req.body?.password ?? '');
   const storedHash = await getSetting('admin_password_hash');
 
   if (!storedHash || !verifySecret(password, storedHash, 'tcas-admin')) {
-    res.status(401).json({ error: 'รหัสผ่าน Admin ไม่ถูกต้อง' });
+    const nextCount = record && record.resetAt > now ? record.count + 1 : 1;
+    adminLoginAttempts.set(clientIp, { count: nextCount, resetAt: now + ADMIN_LOCK_WINDOW_MS });
+    res.status(401).json({ error: 'รหัสผ่านไม่ถูกต้อง' });
     return;
   }
 
+  adminLoginAttempts.delete(clientIp);
   const token = signToken({ role: 'admin', displayName: 'Admin' }, 60 * 60 * 24 * 7);
   res.json({ token, role: 'admin' });
 });

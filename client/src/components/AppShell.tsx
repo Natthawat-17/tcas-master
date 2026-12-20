@@ -12,7 +12,6 @@ import {
   Menu,
   Moon,
   Search,
-  ShieldCheck,
   Sun,
   Target,
   X,
@@ -65,14 +64,15 @@ export function AppShell({ session, onSessionChange, children }: AppShellProps) 
     }
   };
 
-  // On LoginPage (unauthenticated root) or Print view, use clean minimal layout
+  // On LoginPage (unauthenticated root), Admin standalone portal, or Print view, use clean minimal layout
   const isLoginRoute = location.pathname === '/' && session?.role !== 'student';
+  const isAdminRoute = location.pathname === '/admin';
   const isPrintRoute = location.pathname.startsWith('/print/');
 
-  if (isLoginRoute || isPrintRoute) {
+  if (isLoginRoute || isAdminRoute || isPrintRoute) {
     return (
       <div className="min-h-screen bg-[#F4F5FA] text-[#3A3541] dark:bg-[#28243D] dark:text-[#E7E3FC]">
-        {isLoginRoute && (
+        {(isLoginRoute || isAdminRoute) && (
           <div className="no-print fixed right-4 top-4 z-40 flex items-center gap-2">
             <button
               onClick={() => setIsDark((d) => !d)}
@@ -83,7 +83,11 @@ export function AppShell({ session, onSessionChange, children }: AppShellProps) 
             </button>
           </div>
         )}
-        {children}
+        {isAdminRoute ? (
+          <div className="mx-auto w-full max-w-[1360px] px-4 py-6 sm:px-6">{children}</div>
+        ) : (
+          children
+        )}
       </div>
     );
   }
@@ -223,24 +227,6 @@ export function AppShell({ session, onSessionChange, children }: AppShellProps) 
             <div className="space-y-0.5">{practiceLinks.map((item) => renderNavLink(item))}</div>
           </div>
         )}
-
-        {/* Section 3: System */}
-        <div>
-          <div className="mb-2 flex items-center gap-2 pl-2">
-            <span className="h-px w-3 bg-[#3A3541]/20 dark:bg-[#E7E3FC]/20" />
-            <span className="text-[10.5px] font-semibold uppercase tracking-wider text-[#3A3541]/45 dark:text-[#E7E3FC]/40">
-              ระบบจัดการ
-            </span>
-            <span className="h-px flex-1 bg-[#3A3541]/12 dark:bg-[#E7E3FC]/12" />
-          </div>
-          <div className="space-y-0.5">
-            {renderNavLink({
-              to: '/admin',
-              label: 'ระบบหลังบ้าน (Admin)',
-              icon: ShieldCheck,
-            })}
-          </div>
-        </div>
       </div>
 
       {/* Bottom User Card */}
@@ -386,9 +372,6 @@ export function AppShell({ session, onSessionChange, children }: AppShellProps) 
             </Link>
             <Link to="/drill" className="hover:text-[#2457F5] dark:hover:text-[#4E8BFF]">
               ฝึกแยกบท
-            </Link>
-            <Link to="/admin" className="hover:text-[#2457F5] dark:hover:text-[#4E8BFF]">
-              Admin
             </Link>
           </div>
         </footer>

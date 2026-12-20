@@ -1,5 +1,5 @@
 import { useEffect, useState, type FormEvent } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import {
   ArrowRight,
   BarChart3,
@@ -7,7 +7,6 @@ import {
   Clock,
   GraduationCap,
   KeyRound,
-  ShieldCheck,
   Sparkles,
   Target,
   User,
@@ -263,17 +262,6 @@ export function LoginPage({ onLogin }: LoginPageProps) {
               <ArrowRight className="h-4 w-4" />
             </button>
           </form>
-
-          <div className="mt-6 flex items-center justify-between border-t border-[#3A3541]/10 pt-4 text-xs text-[#3A3541]/60 dark:border-[#E7E3FC]/10 dark:text-[#E7E3FC]/60">
-            <span>ผู้ดูแลระบบ / เพิ่มชุดข้อสอบ?</span>
-            <Link
-              to="/admin"
-              className="inline-flex items-center gap-1 font-semibold text-[#2457F5] hover:underline dark:text-[#4E8BFF]"
-            >
-              <ShieldCheck className="h-3.5 w-3.5" />
-              เข้าหน้า Admin
-            </Link>
-          </div>
         </div>
       </div>
     </div>
