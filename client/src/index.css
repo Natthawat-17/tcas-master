@@ -1,0 +1,124 @@
+@import "tailwindcss";
+@import "katex/dist/katex.min.css";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-neat-primary: #2457F5;
+  --color-neat-primary-light: #4E8BFF;
+  --color-neat-info: #16B1FF;
+  --color-neat-success: #56CA00;
+  --color-neat-warning: #FFB400;
+  --color-neat-error: #FF4C51;
+  --color-neat-bg-light: #F4F5FA;
+  --color-neat-bg-dark: #28243D;
+  --color-neat-paper-dark: #312D4B;
+}
+
+@layer base {
+  html {
+    scrollbar-gutter: stable;
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+
+  body {
+    font-family: 'Inter', 'IBM Plex Sans Thai', system-ui, -apple-system, sans-serif;
+    background-color: #F4F5FA;
+    color: rgba(58, 53, 65, 0.87);
+    overflow-x: hidden;
+  }
+
+  html.dark body {
+    background-color: #28243D;
+    color: rgba(231, 227, 252, 0.87);
+  }
+
+  code,
+  pre,
+  .font-mono {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+}
+
+/* NEATLAB Signature Paper Card */
+.neat-card {
+  background-color: #ffffff;
+  border-radius: 0.75rem;
+  box-shadow: 0 2px 10px 0 rgba(58, 53, 65, 0.08);
+  border: 1px solid rgba(58, 53, 65, 0.06);
+}
+
+html.dark .neat-card {
+  background-color: #312D4B;
+  box-shadow: 0 2px 12px 0 rgba(19, 17, 32, 0.42);
+  border: 1px solid rgba(231, 227, 252, 0.08);
+}
+
+/* NEATLAB Electric Blue Gradient Primary Button & Active Pill */
+.neat-gradient {
+  background: linear-gradient(98deg, #4E8BFF 0%, #2457F5 94%);
+  box-shadow: 0 4px 12px -2px rgba(36, 87, 245, 0.42);
+}
+
+.neat-btn-primary {
+  background: linear-gradient(98deg, #4E8BFF 0%, #2457F5 94%);
+  color: #ffffff;
+  box-shadow: 0 4px 10px -2px rgba(36, 87, 245, 0.38);
+  transition: transform 0.12s ease, box-shadow 0.15s ease, filter 0.15s ease;
+}
+
+.neat-btn-primary:hover:not(:disabled) {
+  filter: brightness(1.06);
+  box-shadow: 0 6px 14px -2px rgba(36, 87, 245, 0.48);
+}
+
+.neat-btn-primary:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(58, 53, 65, 0.18);
+  border-radius: 9999px;
+}
+html.dark ::-webkit-scrollbar-thumb {
+  background: rgba(231, 227, 252, 0.18);
+}
+
+.katex-display {
+  margin: 0.65rem 0 !important;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.25rem 0;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  html {
+    scrollbar-gutter: auto;
+    color-scheme: light !important;
+  }
+  body {
+    background: white !important;
+    color: #0f172a !important;
+  }
+  .neat-card {
+    box-shadow: none !important;
+    border: 1px solid #e2e8f0 !important;
+    background: white !important;
+  }
+  .print-break-avoid {
+    break-inside: avoid;
+  }
+  .print-page-break {
+    break-before: page;
+  }
+}
