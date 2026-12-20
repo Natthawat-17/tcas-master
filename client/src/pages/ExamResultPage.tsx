@@ -110,7 +110,7 @@ export function ExamResultPage() {
           </Link>
           <Link
             to="/mistakes"
-            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 dark:border-[#E7E3FC]/15 dark:bg-[#312D4B] dark:text-[#E7E3FC] dark:hover:bg-[#3A3558]"
           >
             ไปคลังข้อผิด
           </Link>
@@ -268,7 +268,7 @@ export function ExamResultPage() {
                   className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 text-xs font-medium transition-colors ${
                     bookmarkedMap[item.questionId]
                       ? 'border-amber-400 bg-amber-50 text-amber-700 dark:border-amber-700 dark:bg-amber-950/60 dark:text-amber-300'
-                      : 'border-slate-200 text-slate-500 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-400'
+                      : 'border-slate-200 text-slate-500 hover:bg-slate-50 dark:border-[#E7E3FC]/15 dark:text-[#E7E3FC]/70 dark:hover:bg-[#3A3558]'
                   }`}
                 >
                   <Bookmark className="h-3.5 w-3.5" />

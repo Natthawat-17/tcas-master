@@ -407,15 +407,15 @@ export function ExamSessionPage() {
                           }
                           className={`flex flex-1 items-start gap-3 rounded-xl border p-3.5 text-left text-sm transition-all ${
                             isSelected
-                              ? 'border-indigo-600 bg-indigo-50 text-indigo-950 ring-2 ring-indigo-100 dark:border-indigo-500 dark:bg-indigo-500/20 dark:text-white dark:ring-indigo-900'
-                              : 'border-slate-200 bg-white text-slate-800 hover:border-indigo-300 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800/60 dark:text-slate-200 dark:hover:border-slate-600'
+                              ? 'border-[#2457F5] bg-[#2457F5]/10 text-[#1E293B] ring-2 ring-[#2457F5]/20 dark:border-[#4E8BFF] dark:bg-[#2457F5]/25 dark:text-white dark:ring-[#4E8BFF]/30'
+                              : 'border-slate-200 bg-white text-slate-800 hover:border-[#2457F5]/50 hover:bg-[#F4F5FA] dark:border-[#E7E3FC]/12 dark:bg-[#28243D]/80 dark:text-[#E7E3FC] dark:hover:border-[#4E8BFF]/60 dark:hover:bg-[#3A3558]'
                           } ${isCrossed ? 'opacity-45 line-through' : ''}`}
                         >
                           <span
                             className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-bold ${
                               isSelected
-                                ? 'bg-indigo-600 text-white'
-                                : 'bg-slate-100 text-slate-600 dark:bg-slate-700 dark:text-slate-300'
+                                ? 'bg-[#2457F5] text-white'
+                                : 'bg-slate-100 text-slate-600 dark:bg-[#3A3558] dark:text-[#E7E3FC]'
                             }`}
                           >
                             {c.key}
@@ -482,7 +482,7 @@ export function ExamSessionPage() {
             กระดาษคำตอบ (Navigator)
           </h2>
 
-          <div className="mt-3 grid max-h-[420px] grid-cols-5 gap-2 overflow-y-auto pr-1">
+          <div className="mt-2 grid max-h-[420px] grid-cols-5 gap-2 overflow-y-auto p-1.5">
             {questions.map((q, idx) => {
               const isCurrent = idx === currentIndex;
               const isAnswered = (answers[q.id] ?? '').trim() !== '';
@@ -494,12 +494,12 @@ export function ExamSessionPage() {
                   onClick={() => setCurrentIndex(idx)}
                   className={`relative flex h-10 items-center justify-center rounded-xl text-xs font-bold transition-all ${
                     isCurrent
-                      ? 'ring-2 ring-indigo-500 ring-offset-1 dark:ring-offset-slate-900'
+                      ? 'ring-2 ring-[#4E8BFF] ring-offset-2 ring-offset-white dark:ring-offset-[#312D4B]'
                       : ''
                   } ${
                     isAnswered
-                      ? 'bg-indigo-600 text-white'
-                      : 'border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300'
+                      ? 'neat-gradient text-white'
+                      : 'border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 dark:border-[#E7E3FC]/14 dark:bg-[#28243D] dark:text-[#E7E3FC]/85 dark:hover:bg-[#3A3558]'
                   }`}
                 >
                   {idx + 1}

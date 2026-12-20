@@ -90,7 +90,7 @@ export function LoginPage({ onLogin }: LoginPageProps) {
           <div className="space-y-3">
             <div className="inline-flex items-center gap-1.5 rounded-full bg-[#2457F5]/10 px-3 py-1 text-xs font-semibold text-[#2457F5] dark:bg-[#4E8BFF]/18 dark:text-[#8BB4FF]">
               <Sparkles className="h-3.5 w-3.5" />
-              พร้อมฝึกทันที 42 ชุดข้อสอบ · 386 ข้อ + โหมดสร้างโจทย์คำนวณไม่จำกัด (∞)
+              พร้อมฝึกทันที 54 ชุดข้อสอบ · 1,001 ข้อ (รวมสนามสอบ ทปอ. เต็มฉบับ 12 วิชา + สร้างโจทย์ ∞)
             </div>
             <h1 className="text-3xl font-extrabold leading-tight text-[#3A3541] sm:text-4xl dark:text-[#E7E3FC]">
               ฝึกทำข้อสอบ TCAS

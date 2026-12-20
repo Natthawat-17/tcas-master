@@ -384,7 +384,7 @@ export function TopicDrillPage() {
         <div className="flex items-center gap-3">
           <button
             onClick={() => setStarted(false)}
-            className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs font-medium text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300"
+            className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs font-medium text-slate-600 hover:bg-slate-50 dark:border-[#E7E3FC]/15 dark:text-[#E7E3FC]/80 dark:hover:bg-[#3A3558]"
           >
             <RotateCcw className="h-3.5 w-3.5" />
             เปลี่ยนชุดฝึก
@@ -484,18 +484,18 @@ export function TopicDrillPage() {
               {q.choices.map((c) => {
                 const selected = answers[q.id] === c.key;
                 let cls =
-                  'border-slate-200 bg-white text-slate-800 hover:border-indigo-300 dark:border-slate-700 dark:bg-slate-800/60 dark:text-slate-200';
+                  'border-slate-200 bg-white text-slate-800 hover:border-[#2457F5]/50 hover:bg-[#F4F5FA] dark:border-[#E7E3FC]/12 dark:bg-[#28243D]/80 dark:text-[#E7E3FC] dark:hover:border-[#4E8BFF]/60 dark:hover:bg-[#3A3558]';
                 if (checked) {
                   if (c.key === checked.correctAnswer) {
                     cls =
-                      'border-emerald-500 bg-emerald-50 text-emerald-950 dark:border-emerald-600 dark:bg-emerald-950/50 dark:text-emerald-200';
+                      'border-[#56CA00] bg-[#56CA00]/12 text-[#235700] dark:border-[#56CA00] dark:bg-[#56CA00]/20 dark:text-[#D5FFAF]';
                   } else if (selected && !checked.isCorrect) {
                     cls =
-                      'border-rose-500 bg-rose-50 text-rose-950 dark:border-rose-600 dark:bg-rose-950/50 dark:text-rose-200';
+                      'border-[#FF4C51] bg-[#FF4C51]/12 text-[#8C1D20] dark:border-[#FF4C51] dark:bg-[#FF4C51]/20 dark:text-[#FFC2C4]';
                   }
                 } else if (selected) {
                   cls =
-                    'border-indigo-600 bg-indigo-50 text-indigo-950 ring-2 ring-indigo-100 dark:border-indigo-500 dark:bg-indigo-500/20 dark:text-white dark:ring-indigo-900';
+                    'border-[#2457F5] bg-[#2457F5]/10 text-[#1E293B] ring-2 ring-[#2457F5]/20 dark:border-[#4E8BFF] dark:bg-[#2457F5]/25 dark:text-white dark:ring-[#4E8BFF]/30';
                 }
 
                 return (
